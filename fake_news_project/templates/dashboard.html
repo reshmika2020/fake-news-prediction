@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block body %}
+<h1>{{ 'Admin dashboard (all users)' if admin else 'My dashboard' }}</h1>
+<div class="grid"><div class="card"><div class="mute">Total checked</div><div class="stat">{{ total }}</div></div>
+<div class="card"><div class="mute">Fake</div><div class="stat" style="color:var(--fake)">{{ labels.get('Fake',0) }}</div></div>
+<div class="card"><div class="mute">Real</div><div class="stat" style="color:var(--real)">{{ labels.get('Real',0) }}</div></div></div>
+{% if total %}<div class="grid"><div class="card"><h2>Fake vs Real</h2><canvas id="c1"></canvas></div>
+<div class="card"><h2>Sentiment by class</h2><canvas id="c2"></canvas></div></div>
+<div class="grid"><div class="card"><h2>Checks per day</h2><canvas id="c3"></canvas></div>
+<div class="card"><h2>Average sentiment score</h2><canvas id="c4"></canvas></div></div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+const D={{ data|safe }};const RED='#e03131',GREEN='#2f9e44';
+new Chart(c1,{type:'doughnut',data:{labels:['Fake','Real'],datasets:[{data:[D.labels.Fake||0,D.labels.Real||0],backgroundColor:[RED,GREEN]}]}});
+const S=['Negative','Neutral','Positive'];
+new Chart(c2,{type:'bar',data:{labels:S,datasets:['Fake','Real'].map((l,i)=>({label:l,backgroundColor:i?GREEN:RED,data:S.map(s=>(D.sent[l]||{})[s]||0)}))}});
+new Chart(c3,{type:'line',data:{labels:D.days,datasets:[{label:'Fake',borderColor:RED,data:D.series.Fake},{label:'Real',borderColor:GREEN,data:D.series.Real}]}});
+new Chart(c4,{type:'bar',data:{labels:['Fake','Real'],datasets:[{label:'Avg compound (-1 to 1)',backgroundColor:[RED,GREEN],data:[D.avg.Fake||0,D.avg.Real||0]}]}});
+</script>{% else %}<div class="card">No data yet. <a href="{{ url_for('predict_page') }}">Check your first article</a>.</div>{% endif %}{% endblock %}

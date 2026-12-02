@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block body %}<div class="card auth"><h1>Login</h1>
+<form method="post"><label>Username</label><input name="username" required><label>Password</label><input type="password" name="password" required>
+<button>Login</button></form><p class="mute">No account? <a href="{{ url_for('register') }}">Register</a></p></div>{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block body %}<h1>Admin panel</h1>
+<div class="card"><h2>Model</h2>{% if metrics %}<p>Accuracy <b>{{ (metrics.accuracy*100)|round(1) }}%</b> · Precision <b>{{ (metrics.precision*100)|round(1) }}%</b> ·
+Recall <b>{{ (metrics.recall*100)|round(1) }}%</b> · F1 <b>{{ (metrics.f1*100)|round(1) }}%</b></p>
+<p class="mute">Confusion matrix (rows = actual Fake, Real; cols = predicted Fake, Real): {{ metrics.confusion_matrix }} · train {{ metrics.train_rows }} / test {{ metrics.test_rows }}</p>{% else %}<p>No model metrics yet.</p>{% endif %}
+<h2>Retrain with a labeled dataset</h2><form method="post" action="{{ url_for('retrain') }}" enctype="multipart/form-data">
+<input type="file" name="file" accept=".csv,.tsv" required>
+<div class="grid"><div><label>Text column</label><input name="text_col" value="text"></div><div><label>Label column</label><input name="label_col" value="label"></div></div>
+<button>Upload &amp; retrain</button></form>
+<p class="mute">CSV with text + label (fake/real, true/false, 0/1). For LIAR, upload train.tsv directly (columns are set automatically).</p></div>
+<div class="card"><h2>Users</h2><div class="wrap"><table><tr><th>ID</th><th>Username</th><th>Role</th><th>Checks</th><th>Joined</th><th></th></tr>
+{% for u in users %}<tr><td>{{ u.id }}</td><td>{{ u.username }}</td><td>{{ u.role }}</td><td>{{ u.n }}</td><td>{{ u.created }}</td>
+<td>{% if u.id != session.uid %}<form method="post" action="{{ url_for('delete_user', uid=u.id) }}" onsubmit="return confirm('Delete this user?')"><button class="danger small">Delete</button></form>{% endif %}</td></tr>{% endfor %}</table></div></div>
+<div class="card"><h2>Latest predictions (all users)</h2><div class="wrap"><table><tr><th>Date</th><th>User</th><th>Text</th><th>Result</th><th>Conf.</th><th>Sentiment</th></tr>
+{% for r in preds %}<tr><td>{{ r.created }}</td><td>{{ r.username }}</td><td>{{ r.text[:100] }}</td><td><span class="badge {{ r.label }}">{{ r.label }}</span></td><td>{{ r.confidence }}%</td><td>{{ r.sentiment }}</td></tr>{% endfor %}</table></div></div>{% endblock %}

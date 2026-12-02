@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block body %}<div class="card"><h1>My history</h1><div class="wrap"><table>
+<tr><th>Date</th><th>Text</th><th>Result</th><th>Conf.</th><th>Sentiment</th><th>Source</th></tr>
+{% for r in rows %}<tr><td>{{ r.created }}</td><td>{{ r.text[:140] }}</td><td><span class="badge {{ r.label }}">{{ r.label }}</span></td>
+<td>{{ r.confidence }}%</td><td>{{ r.sentiment }}</td><td>{{ r.source }}</td></tr>{% else %}<tr><td colspan="6">No predictions yet.</td></tr>{% endfor %}</table></div></div>{% endblock %}

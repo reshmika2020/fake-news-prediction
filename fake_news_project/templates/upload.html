@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block body %}<div class="card"><h1>Batch check with CSV</h1>
+<form method="post" enctype="multipart/form-data"><label>CSV file</label><input type="file" name="file" accept=".csv" required>
+<label>Name of the text column</label><input name="column" value="text"><button>Upload &amp; classify</button></form>
+<p class="mute">Up to 5000 rows are processed. Results are saved to your history.</p></div>
+{% if table %}<div class="card"><h2>Preview (first 50 rows)</h2><p><a class="btn" href="{{ url_for('download', name=download) }}">Download full results</a></p>
+<div class="wrap"><table><tr>{% for k in table[0].keys() %}<th>{{ k }}</th>{% endfor %}</tr>
+{% for r in table %}<tr>{% for v in r.values() %}<td>{{ v }}</td>{% endfor %}</tr>{% endfor %}</table></div></div>{% endif %}{% endblock %}

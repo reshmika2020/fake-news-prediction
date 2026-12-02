@@ -1,0 +1,78 @@
+{
+  "ablation": {
+    "Sentiment only": {
+      "accuracy": 0.7720240378468226,
+      "precision": 0.825551936301122,
+      "recall": 0.6367950865438302,
+      "f1": 0.7189913317572892
+    },
+    "TF-IDF only": {
+      "accuracy": 0.9884925201380897,
+      "precision": 0.9926636568848759,
+      "recall": 0.9821328866554997,
+      "f1": 0.9873701936570306
+    },
+    "TF-IDF + Sentiment": {
+      "accuracy": 0.9892596854622171,
+      "precision": 0.9918447694038245,
+      "recall": 0.9846454494695701,
+      "f1": 0.9882319977584758
+    }
+  },
+  "confusion_matrix": [
+    [
+      4210,
+      29
+    ],
+    [
+      55,
+      3527
+    ]
+  ],
+  "n_train": 31282,
+  "n_test": 7821,
+  "top_fake_words": [
+    "video",
+    "featured image",
+    "read",
+    "image",
+    "featured",
+    "just",
+    "gop",
+    "president trump",
+    "obama",
+    "getty",
+    "breaking",
+    "watch",
+    "getty images",
+    "mr",
+    "com"
+  ],
+  "top_real_words": [
+    "said",
+    "president donald",
+    "reuters",
+    "tuesday",
+    "wednesday",
+    "thursday",
+    "nov",
+    "republican",
+    "friday",
+    "told reuters",
+    "president barack",
+    "said statement",
+    "monday",
+    "democratic",
+    "minister"
+  ],
+  "feature_names": [
+    "compound",
+    "positive",
+    "neutral",
+    "negative",
+    "exclamations",
+    "caps_ratio",
+    "questions",
+    "log_length"
+  ]
+}
